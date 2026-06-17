@@ -1,5 +1,5 @@
 {
   "comment": "EcoVault Google Analytics 4 Configuration",
-  "instructions": "Create a GA4 property in Google Analytics and paste your Measurement ID below (starts with G-)",
-  "measurementId": ""
+  "instructions": "Get your Measurement ID from Google Analytics Admin → Data Streams → Web",
+  "measurementId": "G-G1GCVLVEPN"
 }
