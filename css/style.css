@@ -1058,6 +1058,39 @@ p {
   color: var(--color-text);
 }
 
+/* --- Fulfillment Section (Product Detail) --- */
+.fulfillment-section {
+  margin-top: var(--spacing-lg);
+  padding: var(--spacing-md);
+  background: #F0FDF4;
+  border: 1px solid #BBF7D0;
+  border-radius: var(--radius-md);
+}
+
+.fulfillment-section h4 {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  margin-bottom: var(--spacing-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.fulfillment-section p {
+  font-size: 0.85rem;
+  margin-bottom: 4px;
+  color: var(--color-text);
+}
+
+.fulfillment-section p:last-of-type {
+  margin-bottom: var(--spacing-sm);
+}
+
+.fulfillment-section .btn {
+  margin-top: var(--spacing-xs);
+}
+
 /* ============================================================
    CART PAGE
    ============================================================ */
