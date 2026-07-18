@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Product detail page">
-  <title>Product — EcoVault</title>
+  <title>Product — PCvault</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="icon" href="favicon.png">
 </head>
@@ -13,17 +13,17 @@
   <header class="header">
     <div class="header-inner">
       <a href="index.html" class="logo">
-        <img src="assets/images/logo.png" alt="EcoVault" style="height:32px;width:auto;">
+        <img src="assets/images/logo.png" alt="PCvault" style="height:28px;width:auto;">
       </a>
       <button class="hamburger" aria-label="Toggle menu">
         <span></span><span></span><span></span>
       </button>
       <nav class="nav-links">
         <a href="index.html">Home</a>
-        <a href="products.html">Shop</a>
+        <a href="products.html">Browse Parts</a>
         <a href="about.html">About</a>
         <a href="contact.html">Contact</a>
-        <button class="cart-icon" onclick="window.location.href='cart.html'" title="Shopping Cart">
+        <button class="cart-icon" onclick="window.location.href='cart.html'" title="Browse Partsping Cart">
           🛒
           <span class="cart-badge">0</span>
         </button>
@@ -35,7 +35,7 @@
   <section class="product-detail">
     <div class="container">
       <div class="breadcrumb">
-        <a href="index.html">Home</a> / <a href="products.html">Shop</a> / <span id="breadcrumb-product">Product</span>
+        <a href="index.html">Home</a> / <a href="products.html">Browse Parts</a> / <span id="breadcrumb-product">Product</span>
       </div>
       <div class="product-detail-grid" id="product-detail-container">
         <!-- Rendered by JS -->
@@ -49,18 +49,18 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <div class="logo">
-            <img src="assets/images/logo.png" alt="EcoVault" style="height:32px;width:auto;filter:brightness(0) invert(1);">
+            <img src="assets/images/logo.png" alt="PCvault" style="height:28px;width:auto;filter:brightness(0) invert(1);">
           </div>
-          <p>Curated sustainable home and lifestyle products. Better for you, better for the planet.</p>
+          <p>Premium PC components sourced directly from the source. No middlemen, no markup.</p>
         </div>
         <div>
-          <h4>Shop</h4>
+          <h4>Browse Parts</h4>
           <ul class="footer-links">
-            <li><a href="products.html?category=kitchen">Kitchen</a></li>
-            <li><a href="products.html?category=bamboo">Bamboo</a></li>
-            <li><a href="products.html?category=compostable">Compostable</a></li>
-            <li><a href="products.html?category=cleaning">Cleaning</a></li>
-            <li><a href="products.html?category=lifestyle">Lifestyle</a></li>
+            <li><a href="products.html?category=ram">Memory</a></li>
+            <li><a href="products.html?category=ssd">Storage</a></li>
+            <li><a href="products.html?category=gpu">Graphics</a></li>
+            <li><a href="products.html?category=cooling">Cooling</a></li>
+            <li><a href="products.html?category=motherboard">Lifestyle</a></li>
           </ul>
         </div>
         <div>
@@ -81,7 +81,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <span>&copy; 2025 EcoVault. All rights reserved.</span>
+        <span>&copy; 2025 PCvault. All rights reserved.</span>
         <span>🌱 Every purchase plants a seed for a better tomorrow.</span>
       </div>
     </div>
@@ -109,7 +109,7 @@
       }
 
       document.getElementById('breadcrumb-product').textContent = product.name;
-      document.title = `${product.name} — EcoVault`;
+      document.title = `${product.name} — PCvault`;
 
       const badgeClass = product.badge ? product.badge.toLowerCase().replace(' ', '-') : '';
       const specsHtml = Object.entries(product.specs)

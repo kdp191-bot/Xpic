@@ -1,6 +1,5 @@
 /**
- * EcoVault — Main JavaScript
- * Common functionality across all pages
+ * PCvault — Main JavaScript
  */
 
 // Mobile menu toggle
@@ -14,7 +13,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Close mobile menu on link click
   if (navLinks) {
     navLinks.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', () => {
@@ -23,7 +21,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Set active nav link based on current page
   const currentPage = window.location.pathname.split('/').pop() || 'index.html';
   document.querySelectorAll('.nav-links a').forEach(link => {
     const href = link.getAttribute('href');
@@ -33,69 +30,35 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 });
 
-/**
- * Utility: Format price as currency
- */
-function formatPrice(price) {
-  return '$' + price.toFixed(2);
-}
+// Utility functions
+function formatPrice(price) { return '$' + price.toFixed(2); }
 
-/**
- * Utility: Render star rating HTML
- */
 function renderStars(rating) {
   let stars = '';
   for (let i = 1; i <= 5; i++) {
-    if (i <= Math.floor(rating)) {
-      stars += '★';
-    } else if (i - 0.5 <= rating) {
-      stars += '★'; // half star approximation
-    } else {
-      stars += '☆';
-    }
+    if (i <= Math.floor(rating)) stars += '★';
+    else if (i - 0.5 <= rating) stars += '★';
+    else stars += '☆';
   }
   return stars;
 }
 
-/**
- * Utility: Get category display name
- */
 function getCategoryDisplay(category) {
-  const names = {
-    kitchen: 'Kitchen',
-    bamboo: 'Bamboo',
-    compostable: 'Compostable',
-    cleaning: 'Cleaning',
-    lifestyle: 'Lifestyle'
-  };
+  const names = { ram: 'Memory', ssd: 'Storage', gpu: 'Graphics', motherboard: 'Motherboards', cooling: 'Cooling', psu: 'PSUs' };
   return names[category] || category;
 }
 
-/**
- * Utility: Generate placeholder image color based on product ID
- */
 function getProductImageColor(id) {
-  const colors = ['#95D5B2', '#F5EBE0', '#D4A373', '#B7E4C7', '#E9C46A', '#A8DADC', '#CDB4DB', '#BDE0FE'];
+  const colors = ['#1A1A1E', '#0D1117', '#001520', '#121218', '#0A0A0B', '#111827', '#0F172A', '#1E1B2E'];
   let hash = 0;
-  for (let i = 0; i < id.length; i++) {
-    hash = id.charCodeAt(i) + ((hash << 5) - hash);
-  }
+  for (let i = 0; i < id.length; i++) hash = id.charCodeAt(i) + ((hash << 5) - hash);
   return colors[Math.abs(hash) % colors.length];
 }
 
-/**
- * Utility: Get product image URL (uses image_url from products data)
- */
-function getProductImageSrc(product) {
-  return product.image_url || '';
-}
+function getProductImageSrc(product) { return product.image_url || ''; }
 
-/**
- * Render a product card
- */
 function renderProductCard(product) {
-  const badgeClass = product.badge ? product.badge.toLowerCase().replace(' ', '-') : '';
-  
+  const badgeClass = product.badge ? product.badge.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-+$/, '') : '';
   return `
     <div class="product-card" onclick="window.location.href='product.html?id=${product.id}'">
       <div class="product-card-image" style="background: ${getProductImageColor(product.id)}">
@@ -126,23 +89,11 @@ function renderProductCard(product) {
   `;
 }
 
-/**
- * Get emoji for product category
- */
 function getCategoryEmoji(category) {
-  const emojis = {
-    kitchen: '🍽️',
-    bamboo: '🎋',
-    compostable: '♻️',
-    cleaning: '🧹',
-    lifestyle: '🌿'
-  };
-  return emojis[category] || '🌱';
+  const emojis = { ram: '💾', ssd: '💽', gpu: '🎮', motherboard: '🔌', cooling: '❄️', psu: '⚡' };
+  return emojis[category] || '⚙️';
 }
 
-/**
- * Render a cart item row
- */
 function renderCartItem(item) {
   if (!item.product) return '';
   const p = item.product;
@@ -168,31 +119,24 @@ function renderCartItem(item) {
   `;
 }
 
-/**
- * Render the full cart page
- */
 function renderCartPage() {
   const container = document.getElementById('cart-container');
   if (!container) return;
-  
   const items = Cart.getDetailedCart();
-  
   if (items.length === 0) {
     container.innerHTML = `
       <div class="cart-empty">
         <div class="cart-empty-icon">🛒</div>
         <h2>Your cart is empty</h2>
-        <p>Looks like you haven't added anything yet. Browse our eco-friendly collection!</p>
-        <a href="products.html" class="btn btn-primary">Shop Now</a>
+        <p>Looks like you haven't added anything yet. Browse our components!</p>
+        <a href="products.html" class="btn btn-primary">Browse Parts</a>
       </div>
     `;
     return;
   }
-  
   const subtotal = Cart.getSubtotal();
-  const shipping = subtotal >= 50 ? 0 : 5.99;
+  const shipping = subtotal >= 200 ? 0 : 9.99;
   const total = subtotal + shipping;
-  
   container.innerHTML = `
     <div class="cart-layout">
       <div>
@@ -211,8 +155,8 @@ function renderCartPage() {
             <span>Shipping</span>
             <span>${shipping === 0 ? '<span class="free">FREE</span>' : formatPrice(shipping)}</span>
           </div>
-          ${subtotal < 50 ? `<div class="summary-row" style="font-size:0.8rem;color:var(--color-dark-gray);">
-            <span>Add ${formatPrice(50 - subtotal)} more for free shipping</span>
+          ${subtotal < 200 ? `<div class="summary-row" style="font-size:0.8rem;color:var(--color-dim-grey);">
+            <span>Add ${formatPrice(200 - subtotal)} more for free shipping</span>
           </div>` : ''}
           <div class="summary-row total">
             <span>Total</span>

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Checkout">
-  <title>Checkout — EcoVault</title>
+  <title>Checkout — PCvault</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="icon" href="favicon.png">
 </head>
@@ -13,17 +13,17 @@
   <header class="header">
     <div class="header-inner">
       <a href="index.html" class="logo">
-        <img src="assets/images/logo.png" alt="EcoVault" style="height:32px;width:auto;">
+        <img src="assets/images/logo.png" alt="PCvault" style="height:28px;width:auto;">
       </a>
       <button class="hamburger" aria-label="Toggle menu">
         <span></span><span></span><span></span>
       </button>
       <nav class="nav-links">
         <a href="index.html">Home</a>
-        <a href="products.html">Shop</a>
+        <a href="products.html">Browse Parts</a>
         <a href="about.html">About</a>
         <a href="contact.html">Contact</a>
-        <button class="cart-icon" onclick="window.location.href='cart.html'" title="Shopping Cart">
+        <button class="cart-icon" onclick="window.location.href='cart.html'" title="Browse Partsping Cart">
           🛒
           <span class="cart-badge">0</span>
         </button>
@@ -47,18 +47,18 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <div class="logo">
-            <img src="assets/images/logo.png" alt="EcoVault" style="height:32px;width:auto;filter:brightness(0) invert(1);">
+            <img src="assets/images/logo.png" alt="PCvault" style="height:28px;width:auto;filter:brightness(0) invert(1);">
           </div>
-          <p>Curated sustainable home and lifestyle products. Better for you, better for the planet.</p>
+          <p>Premium PC components sourced directly from the source. No middlemen, no markup.</p>
         </div>
         <div>
-          <h4>Shop</h4>
+          <h4>Browse Parts</h4>
           <ul class="footer-links">
-            <li><a href="products.html?category=kitchen">Kitchen</a></li>
-            <li><a href="products.html?category=bamboo">Bamboo</a></li>
-            <li><a href="products.html?category=compostable">Compostable</a></li>
-            <li><a href="products.html?category=cleaning">Cleaning</a></li>
-            <li><a href="products.html?category=lifestyle">Lifestyle</a></li>
+            <li><a href="products.html?category=ram">Memory</a></li>
+            <li><a href="products.html?category=ssd">Storage</a></li>
+            <li><a href="products.html?category=gpu">Graphics</a></li>
+            <li><a href="products.html?category=cooling">Cooling</a></li>
+            <li><a href="products.html?category=motherboard">Lifestyle</a></li>
           </ul>
         </div>
         <div>
@@ -79,7 +79,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <span>&copy; 2025 EcoVault. All rights reserved.</span>
+        <span>&copy; 2025 PCvault. All rights reserved.</span>
         <span>🌱 Every purchase plants a seed for a better tomorrow.</span>
       </div>
     </div>
@@ -103,7 +103,7 @@
             <div class="cart-empty-icon">🛒</div>
             <h2>Your cart is empty</h2>
             <p>Add some products before checking out.</p>
-            <a href="products.html" class="btn btn-primary">Shop Now</a>
+            <a href="products.html" class="btn btn-primary">Browse Parts Now</a>
           </div>
         `;
         return;
@@ -307,9 +307,9 @@
           </p>
           ${!result.success ? `<p style="color:var(--color-warning);font-size:0.9rem;">⚠️ Order saved locally. Configure email notifications in config/forms.json</p>` : ''}
           <p style="color:var(--color-dark-gray);font-size:0.9rem;">
-            ✅ Payment processed in test mode — no real charges were made. Thank you for shopping with EcoVault!
+            ✅ Payment processed in test mode — no real charges were made. Thank you for shopping with PCvault!
           </p>
-          <a href="products.html" class="btn btn-primary btn-lg" style="margin-top:var(--spacing-md);">Continue Shopping</a>
+          <a href="products.html" class="btn btn-primary btn-lg" style="margin-top:var(--spacing-md);">Continue Browse Partsping</a>
         </div>
       `;
 
